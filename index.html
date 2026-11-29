@@ -1,0 +1,92 @@
+
+<div class="page" data-page="admin">
+  <div class="pagehead">
+    <p class="kicker">TOURNAMENT CONTROL CENTER</p>
+    <h1>Admin Panel</h1>
+    <p class="sub">Kelola seluruh aktivitas TURNAMEN MOBILE LEGEND SL S3.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="statnum" id="adTeams">14</div>
+      <div class="lbl">Total Tim</div>
+    </div>
+    <div class="stat">
+      <div class="statnum" id="adMatches">0</div>
+      <div class="lbl">Pertandingan</div>
+    </div>
+    <div class="stat">
+      <div class="statnum" id="adDone">0</div>
+      <div class="lbl">Selesai</div>
+    </div>
+    <div class="stat">
+      <div class="statnum" id="adPending">0</div>
+      <div class="lbl">Belum Dimainkan</div>
+    </div>
+  </div>
+
+  <div class="panel p6 mt5">
+    <h3 class="up">Manajemen Peserta</h3>
+    <div class="grid2 mt5">
+      <input id="teamName" placeholder="Nama tim">
+      <select id="teamGroup">
+        <option value="A">Grup A</option>
+        <option value="B">Grup B</option>
+      </select>
+    </div>
+    <button class="btn primary mt5" onclick="addTeam()">Tambah Tim</button>
+    <div id="teamAdminList" class="mt5"></div>
+  </div>
+
+  <div class="panel p6 mt5">
+    <h3 class="up">Manajemen Jadwal</h3>
+    <div class="stack mt5">
+      <select id="matchGroup">
+        <option value="A">Grup A</option>
+        <option value="B">Grup B</option>
+      </select>
+      <select id="matchTeam1"></select>
+      <select id="matchTeam2"></select>
+      <input id="matchDate" type="date">
+      <input id="matchTime" type="time" value="21:15">
+      <select id="matchFormat">
+        <option>BO1</option>
+        <option selected>BO3</option>
+        <option>BO5</option>
+        <option>BO7</option>
+      </select>
+      <button class="btn primary" onclick="addMatch()">Tambah Pertandingan</button>
+    </div>
+    <div id="scheduleAdminList" class="mt5"></div>
+  </div>
+
+  <div class="panel p6 mt5">
+    <h3 class="up">Input Hasil Pertandingan</h3>
+    <p class="muted mt5">Masukkan skor kedua tim untuk memperbarui klasemen.</p>
+    <div id="resultAdminList" class="mt5"></div>
+  </div>
+
+  <div class="panel p6 mt5">
+    <h3 class="up">Klasemen Otomatis</h3>
+    <div id="adminStandings" class="mt5"></div>
+  </div>
+
+  <div class="panel p6 mt5">
+    <h3 class="up">Pengelolaan Playoff</h3>
+    <p class="muted mt5">Buat pertandingan playoff berdasarkan hasil fase grup atau masukkan pertandingan secara manual.</p>
+    <button class="btn primary mt5" onclick="seedPlayoffs()">Buat Bracket dari Klasemen</button>
+    <div id="playoffAdminList" class="mt5"></div>
+  </div>
+
+  <div class="panel p6 mt5">
+    <h3 class="up">Backup Data Turnamen</h3>
+    <div class="row mt5">
+      <button class="btn primary" onclick="exportTournament()">Export JSON</button>
+      <label class="btn ghost">
+        Import JSON
+        <input type="file" accept=".json" onchange="importTournament(event)" hidden>
+      </label>
+      <button class="btn ghost" onclick="resetTournament()">Reset Data</button>
+    </div>
+  </div>
+</div>
